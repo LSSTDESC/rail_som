@@ -28,8 +28,9 @@ runs:
           --rail-packages none \
           --python-version ${{ inputs.python-version }} \
           --install-devtools no
-        . /home/runner/miniforge3/bin/activate && mamba run  --name rail_ci pip install .
-        . /home/runner/miniforge3/bin/activate && mamba run  --name rail_ci pip install .[dev]
+        . /home/runner/miniforge3/bin/activate
+	mamba run --name rail_ci pip install .
+	mamba run --name rail_ci pip install .[dev]
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
     - name: Add conda environment to PATH
       shell: bash
