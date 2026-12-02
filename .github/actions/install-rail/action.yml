@@ -37,6 +37,6 @@ runs:
     - name: Install local rail_base and dev extras
       shell: bash
       run: |
-        pip install .
-        pip install .[dev]
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        mamba run --name rail_ci pip install .
+        mamba run --name rail_ci pip install .[dev]
+        if [ -f requirements.txt ]; then mamba run --name rail_ci pip install -r requirements.txt; fi
